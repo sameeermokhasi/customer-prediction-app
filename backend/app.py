@@ -41,10 +41,16 @@ DB_CONFIG = {
     'port': '5432'
 }
 
+# We already have `import os` and `from dotenv import load_dotenv`
+load_dotenv() # Loads .env file for local development
+
+# This ONE variable will be used locally and by Render
+DATABASE_URL = os.getenv("DATABASE_URL")
+
 def get_db_connection():
     """Establishes a connection to the database."""
     try:
-        conn = psycopg2.connect(**DB_CONFIG)
+        conn = psycopg2.connect(DATABASE_URL)
         return conn
     except Exception as e:
         print(f"❌ Database connection error: {e}")

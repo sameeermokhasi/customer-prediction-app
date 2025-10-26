@@ -5,7 +5,7 @@ import axios from 'axios';
 import './Form.css'; // We will create this CSS file next
 
 // Our ONE and ONLY backend API URL
-const API_URL = 'http://localhost:5001';
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5001';
 
 function PredictionForm({ onNewPrediction }) {
     // State to hold all the form data
