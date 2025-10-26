@@ -38,7 +38,7 @@ DB_CONFIG = {
     'user': 'postgres',
     'password': os.getenv("DB_PASSWORD"), # <-- **** THIS IS THE FIX ****
     'host': 'localhost',
-    'port': '5432'
+    'port': '5433'
 }
 
 # We already have `import os` and `from dotenv import load_dotenv`
